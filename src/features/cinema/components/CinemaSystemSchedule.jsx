@@ -1,11 +1,12 @@
+import dayjs from "dayjs";
 import { useState, useMemo, useRef } from "react";
-import Spinner from "@/components/common/Loading/Spinner";
+import { CinemaScheduleSkeleton } from "@/components/common/Loading/Skeletons";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
-import { now } from "@/utils/formatDate";
 import { scrollToTop } from "@/utils/scrollToTop";
 import DateTabs from "./DateTabs";
 import SystemSidebar from "./SystemSidebar";
 import CinemaBranchList from "./CinemaBranchList";
+import { Film, Calendar } from "lucide-react";
 
 export default function CinemaSystemSchedule({
   systemSchedule,
@@ -19,7 +20,7 @@ export default function CinemaSystemSchedule({
 
   const dateTabs = useMemo(() => {
     const tabs = [];
-    const today = now;
+    const today = dayjs("2026-07-08");
     const days = ["CN", "Th 2", "Th 3", "Th 4", "Th 5", "Th 6", "Th 7"];
 
     for (let i = 0; i < 7; i++) {
@@ -40,7 +41,7 @@ export default function CinemaSystemSchedule({
       : null);
 
   const currentSystemData = systemSchedule?.find(
-    (system) => system.maHeThongRap === activeSystem,
+    (system) => system.maHeThongRap === activeSystem
   );
 
   const danhSachCumRap = currentSystemData?.lstCumRap || [];
@@ -74,52 +75,60 @@ export default function CinemaSystemSchedule({
         }))
         .filter(
           (phim) =>
-            // phim.maPhim === 15526 &&
-            phim.lstLichChieuTheoPhim && phim.lstLichChieuTheoPhim.length > 0,
+            phim.lstLichChieuTheoPhim && phim.lstLichChieuTheoPhim.length > 0
         ),
     }))
     .filter((cumRap) => cumRap.danhSachPhim && cumRap.danhSachPhim.length > 0);
 
-  if (loading)
+  if (loading) return <CinemaScheduleSkeleton />;
+
+  if (error)
     return (
-      <Spinner
-        size="lg"
-        label="Đang tải..."
-        className="h-[30vh] md:h-[50vh] lg:h-[70vh]"
+      <EmptyState
+        message={typeof error === "string" ? error : "Lỗi tải lịch chiếu hệ thống rạp"}
       />
     );
 
-  if (error) return <EmptyState message="Lỗi tải dữ liệu" />;
-
-  if (!systemSchedule || systemSchedule.length === 0) return null;
+  if (!systemSchedule || systemSchedule.length === 0)
+    return (
+      <EmptyState
+        message="Chưa có dữ liệu hệ thống rạp"
+        icon={<Calendar className="w-12 h-12 text-slate-500" />}
+      />
+    );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h2 className="text-2xl font-bold text-center mb-8 uppercase tracking-wide">
-        Cụm Rạp & Lịch Chiếu
-      </h2>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div className="flex items-center justify-center gap-3 text-center mb-6">
+        <Film className="w-6 h-6 text-cyan-400" />
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">
+          Lịch Chiếu Phim Theo Rạp
+        </h2>
+      </div>
 
-      <DateTabs
-        dateTabs={dateTabs}
-        selectedDate={selectedDate}
-        onSelectDate={handleSelectDate}
-      />
-
-      <div className="flex flex-col md:flex-row border border-gray-200 rounded-b-lg overflow-hidden bg-white shadow-sm">
-        <SystemSidebar
-          systemSchedule={systemSchedule}
-          onSelectSystem={handleSelectSystem}
-          activeSystem={activeSystem}
+      <div className="shadow-2xl">
+        <DateTabs
+          dateTabs={dateTabs}
+          selectedDate={activeDate}
+          onSelectDate={handleSelectDate}
         />
 
-        <div
-          ref={rightColumnRef}
-          className="flex-1 max-h-150 overflow-y-auto p-4 md:p-6 custom-scrollbar"
-        >
-          <CinemaBranchList
-            filteredCumRap={filteredCumRap}
-            currentSystemData={currentSystemData}
+        <div className="flex flex-col md:flex-row border-x border-b border-slate-800 rounded-b-3xl overflow-hidden bg-slate-900/60 backdrop-blur-xl">
+          <SystemSidebar
+            systemSchedule={systemSchedule}
+            onSelectSystem={handleSelectSystem}
+            activeSystem={activeSystem}
           />
+
+          <div
+            ref={rightColumnRef}
+            className="flex-1 max-h-[550px] overflow-y-auto p-4 sm:p-6 custom-scrollbar"
+          >
+            <CinemaBranchList
+              filteredCumRap={filteredCumRap}
+              currentSystemData={currentSystemData}
+            />
+          </div>
         </div>
       </div>
     </div>

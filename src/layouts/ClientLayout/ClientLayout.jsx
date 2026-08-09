@@ -12,14 +12,15 @@ export default function ClientLayout() {
   }, [pathname]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-gray-50 text-gray-900 font-sans">
+    <div className="flex flex-col min-h-screen bg-[#090d16] text-slate-100 font-sans selection:bg-cyan-500 selection:text-white">
       <Header />
 
-      <main className="grow pt-16">
+      <main className="grow pt-20">
         <Outlet />
       </main>
 
       <Footer />
     </div>
   );
+
 }

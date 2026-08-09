@@ -8,9 +8,11 @@ export const getMovies = createAsyncThunk(
       const { data } = await movieApi(params);
       return data.content;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.content || error.message || "Lỗi tải danh sách phim"
+      );
     }
-  },
+  }
 );
 
 export const searchMovies = createAsyncThunk(
@@ -20,9 +22,11 @@ export const searchMovies = createAsyncThunk(
       const { data } = await movieApi(params);
       return data.content;
     } catch (error) {
-      return thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.content || error.message || "Lỗi tìm kiếm phim"
+      );
     }
-  },
+  }
 );
 
 export const getMovieDetail = createAsyncThunk(
@@ -32,10 +36,13 @@ export const getMovieDetail = createAsyncThunk(
       const { data } = await movieDetailApi(params);
       return data.content;
     } catch (error) {
-      thunkAPI.rejectWithValue(error);
+      return thunkAPI.rejectWithValue(
+        error.response?.data?.content || error.message || "Lỗi tải thông tin chi tiết phim"
+      );
     }
-  },
+  }
 );
+
 
 const initialState = {
   data: [],

@@ -41,7 +41,7 @@ export default function useAuth() {
   const handleLogout = () => {
     dispatch(logoutUser());
     toast.success("Đăng xuất thành công");
-    navigate("/auth/login");
+    navigate("/");
   };
 
   const handleRegister = async (body) => {

@@ -5,6 +5,7 @@ import Button from "@/components/common/Button/Button";
 import validators from "@/utils/validators";
 import { toast } from "react-toastify";
 import useAuth from "../hooks/useAuth";
+import { motion } from "framer-motion";
 
 const formInfo = [
   {
@@ -145,26 +146,33 @@ export default function ProfileForm({ userInfo }) {
     try {
       await handleUpdateProfile(payload);
       setIsEditing(false);
-    } catch {
-      // noop
+    } catch (err) {
+      console.error(err);
     }
+
   };
 
   return (
-    <div className="bg-white p-6 md:p-8 rounded-xl border border-gray-100 shadow-sm animate-in fade-in">
-      <div className="flex justify-between items-center mb-6 border-b border-gray-100 pb-4">
+    <motion.div
+      initial={{ opacity: 0, scale: 0.98 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="bg-slate-900/80 p-6 md:p-8 rounded-3xl border border-slate-800 shadow-2xl backdrop-blur-xl"
+    >
+      <div className="flex justify-between items-center mb-6 border-b border-slate-800 pb-4">
         <div>
-          <h2 className="text-xl font-bold text-gray-800">Thông tin cá nhân</h2>
-          <p className="text-xs text-gray-500 mt-1">
-            Quản lý thông tin tài khoản và thông tin liên hệ của bạn
+          <h2 className="text-xl font-bold text-white">Thông Tin Cá Nhân</h2>
+          <p className="text-xs text-slate-400 mt-1">
+            Quản lý thông tin tài khoản và cập nhật liên hệ cá nhân
           </p>
         </div>
-        <Button
+        <button
           type="button"
-          variant={isEditing ? "outline" : "primary"}
-          size="sm"
           onClick={handleToggleEdit}
-          className="flex items-center gap-2"
+          className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all cursor-pointer ${
+            isEditing
+              ? "bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700"
+              : "bg-cyan-500/20 text-cyan-400 border border-cyan-500/40 hover:bg-cyan-500/30"
+          }`}
         >
           {isEditing ? (
             <>
@@ -172,15 +180,15 @@ export default function ProfileForm({ userInfo }) {
             </>
           ) : (
             <>
-              <Edit2 className="w-4 h-4" /> Chỉnh sửa
+              <Edit2 className="w-4 h-4" /> Chỉnh Sửa
             </>
           )}
-        </Button>
+        </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {formInfo?.map((item) => (
+          {formInfo.map((item) => (
             <InputField
               key={item.name}
               label={item.label}
@@ -198,26 +206,25 @@ export default function ProfileForm({ userInfo }) {
         </div>
 
         {isEditing && (
-          <div className="pt-4 flex justify-end gap-3 border-t border-gray-100">
-            <Button
+          <div className="pt-4 flex justify-end gap-3 border-t border-slate-800">
+            <button
               type="button"
-              variant="outline"
               onClick={handleToggleEdit}
               disabled={loading}
+              className="px-5 py-2.5 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300 hover:bg-slate-800 cursor-pointer"
             >
               Hủy
-            </Button>
-            <Button
+            </button>
+            <button
               type="submit"
-              variant="primary"
-              loading={loading}
-              className="flex items-center gap-2"
+              disabled={loading}
+              className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/20 transition-all cursor-pointer flex items-center gap-2"
             >
-              <Save className="w-4 h-4" /> Lưu thay đổi
-            </Button>
+              <Save className="w-4 h-4" /> Lưu Thay Đổi
+            </button>
           </div>
         )}
       </form>
-    </div>
+    </motion.div>
   );
 }

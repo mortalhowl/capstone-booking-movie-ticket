@@ -8,8 +8,8 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
   const ITEMS_PER_ROW = 16;
 
   return (
-    <div className="flex-1 bg-white p-4 sm:p-6 rounded-xl shadow-sm border border-gray-100 flex flex-col justify-between">
-      <div className="relative w-full max-w-full overflow-hidden bg-gray-50/50 rounded-lg border border-gray-100">
+    <div className="flex-1 bg-slate-900/80 p-4 sm:p-6 rounded-3xl shadow-2xl border border-slate-800 flex flex-col justify-between backdrop-blur-xl">
+      <div className="relative w-full max-w-full overflow-hidden bg-slate-950/90 rounded-2xl border border-slate-800/80">
         <TransformWrapper
           initialScale={1}
           minScale={0.5}
@@ -19,11 +19,11 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
         >
           {({ zoomIn, zoomOut, resetTransform }) => (
             <>
-              <div className="absolute top-3 right-3 z-10 flex gap-1 bg-white/90 backdrop-blur border border-gray-200 p-1 rounded-lg shadow-sm">
+              <div className="absolute top-4 right-4 z-10 flex gap-1.5 bg-slate-900/90 backdrop-blur-md border border-slate-800 p-1.5 rounded-xl shadow-lg">
                 <button
                   onClick={() => zoomIn()}
                   type="button"
-                  className="p-1.5 hover:bg-gray-100 text-gray-600 rounded-md transition-colors"
+                  className="p-2 hover:bg-slate-800 text-slate-300 hover:text-cyan-400 rounded-lg transition-colors cursor-pointer"
                   title="Phóng to"
                 >
                   <ZoomIn className="w-4 h-4" />
@@ -31,7 +31,7 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
                 <button
                   onClick={() => zoomOut()}
                   type="button"
-                  className="p-1.5 hover:bg-gray-100 text-gray-600 rounded-md transition-colors"
+                  className="p-2 hover:bg-slate-800 text-slate-300 hover:text-cyan-400 rounded-lg transition-colors cursor-pointer"
                   title="Thu nhỏ"
                 >
                   <ZoomOut className="w-4 h-4" />
@@ -39,7 +39,7 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
                 <button
                   onClick={() => resetTransform()}
                   type="button"
-                  className="p-1.5 hover:bg-gray-100 text-gray-600 rounded-md transition-colors"
+                  className="p-2 hover:bg-slate-800 text-slate-300 hover:text-cyan-400 rounded-lg transition-colors cursor-pointer"
                   title="Đặt lại"
                 >
                   <RefreshCw className="w-4 h-4" />
@@ -47,27 +47,27 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
               </div>
 
               <TransformComponent
-                wrapperStyle={{ width: "100%", minHeight: "400px" }}
+                wrapperStyle={{ width: "100%", minHeight: "420px" }}
                 contentStyle={{
                   width: "100%",
                   display: "flex",
                   justifyContent: "center",
                 }}
               >
-                <div className="flex flex-col items-center py-6 px-4">
-                  <div className="mb-12 flex flex-col items-center w-full">
-                    <div className="w-3/4 max-w-md h-2 bg-gray-300 rounded-full shadow-[0_15px_30px_-10px_rgba(59,130,246,0.5)] mb-4" />
-                    <span className="text-gray-400 font-bold tracking-widest text-sm flex items-center gap-2">
-                      <Monitor className="w-4 h-4" /> MÀN HÌNH
+                <div className="flex flex-col items-center py-8 px-4">
+                  <div className="mb-14 flex flex-col items-center w-full">
+                    <div className="w-3/4 max-w-lg h-3 bg-gradient-to-r from-transparent via-cyan-400 to-transparent rounded-full shadow-[0_15px_35px_rgba(6,182,212,0.5)] mb-4 border-b border-cyan-300" />
+                    <span className="text-cyan-400 font-bold tracking-[0.25em] text-xs flex items-center gap-2 uppercase">
+                      <Monitor className="w-4 h-4" /> Màn Hình Rạp Chiếu 4K
                     </span>
                   </div>
 
-                  <div className="flex flex-col items-center gap-2 select-none">
+                  <div className="flex flex-col items-center gap-2 sm:gap-2.5 select-none">
                     {rows.map((rowLabel, rowIndex) => {
                       const startIndex = rowIndex * ITEMS_PER_ROW;
                       const rowSeats = danhSachGhe.slice(
                         startIndex,
-                        startIndex + ITEMS_PER_ROW,
+                        startIndex + ITEMS_PER_ROW
                       );
 
                       return (
@@ -75,11 +75,11 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
                           key={rowLabel}
                           className="flex items-center gap-2 sm:gap-3"
                         >
-                          <div className="w-6 font-bold text-gray-400 text-center select-none">
+                          <div className="w-6 font-bold text-slate-500 text-center select-none text-xs">
                             {rowLabel}
                           </div>
 
-                          <div className="flex gap-2 sm:gap-3">
+                          <div className="flex gap-1.5 sm:gap-2">
                             {rowSeats.map((ghe, idx) => (
                               <Seat
                                 key={ghe.maGhe}
@@ -91,7 +91,7 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
                             ))}
                           </div>
 
-                          <div className="w-6 font-bold text-gray-400 text-center select-none">
+                          <div className="w-6 font-bold text-slate-500 text-center select-none text-xs">
                             {rowLabel}
                           </div>
                         </div>
@@ -105,7 +105,7 @@ export default function SeatMap({ danhSachGhe, onToggleSeat, selectedSeats }) {
         </TransformWrapper>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-4">
         <SeatLegend />
       </div>
     </div>

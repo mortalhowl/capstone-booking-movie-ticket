@@ -93,6 +93,9 @@ const authSlice = createSlice({
       state.userInfo = null;
       localStorage.removeItem("USER_DATA");
     },
+    clearAuthError: (state) => {
+      state.error = null;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -103,11 +106,15 @@ const authSlice = createSlice({
       .addCase(loginServices.fulfilled, (state, action) => {
         state.loading = false;
         state.data = action.payload;
+        if (action.payload) {
+          localStorage.setItem("USER_DATA", JSON.stringify(action.payload));
+        }
       })
       .addCase(loginServices.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       })
+
 
       .addCase(registerServices.pending, (state) => {
         state.loading = true;
@@ -156,5 +163,6 @@ const authSlice = createSlice({
   },
 });
 
-export const { logoutUser } = authSlice.actions;
+export const { logoutUser, clearAuthError } = authSlice.actions;
 export default authSlice.reducer;
+
