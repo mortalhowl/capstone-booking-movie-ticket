@@ -98,8 +98,51 @@ export default function UserListTable({
         </div>
       </div>
 
-      {/* Table Danh Sách Người Dùng */}
-      <div className="overflow-x-auto rounded-xl border border-slate-800/80">
+      {/* ── MOBILE CARD LIST (< md) ── */}
+      <div className="md:hidden space-y-3">
+        {currentUsers.length === 0 ? (
+          <p className="text-center py-10 text-slate-500 text-sm">Chưa có thông tin người dùng phù hợp.</p>
+        ) : (
+          currentUsers.map((user, index) => {
+            const isAdmin = user.maLoaiNguoiDung === "QuanTri";
+            return (
+              <div key={user.taiKhoan || index} className="bg-slate-900/60 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <div className="w-8 h-8 rounded-full bg-blue-600/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
+                      <User className="w-4 h-4 text-blue-400" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-semibold text-slate-200 text-sm truncate">{user.hoTen}</p>
+                      <p className="text-xs text-slate-400 font-mono truncate">{user.taiKhoan}</p>
+                    </div>
+                  </div>
+                  {isAdmin ? (
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 flex-shrink-0">
+                      <ShieldAlert className="w-3 h-3" />Quản Trị
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 flex-shrink-0">
+                      <UserCheck className="w-3 h-3" />Khách Hàng
+                    </span>
+                  )}
+                </div>
+                <div className="text-xs text-slate-400 space-y-1">
+                  <div className="flex items-center gap-1.5"><Mail className="w-3 h-3 text-slate-500 flex-shrink-0" /><span className="truncate">{user.email || "N/A"}</span></div>
+                  <div className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-slate-500 flex-shrink-0" /><span>{user.soDt || user.soDT || "N/A"}</span></div>
+                </div>
+                <div className="flex items-center justify-end gap-2 pt-1 border-t border-slate-800">
+                  <button onClick={() => onEditUser(user)} title="Chỉnh sửa" className="p-2 rounded-lg bg-blue-600/10 text-blue-400 hover:bg-blue-600 hover:text-white transition-all"><Edit className="w-4 h-4" /></button>
+                  <button onClick={() => onDeleteUser(user)} title="Xóa tài khoản" className="p-2 rounded-lg bg-rose-600/10 text-rose-400 hover:bg-rose-600 hover:text-white transition-all"><Trash2 className="w-4 h-4" /></button>
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* ── DESKTOP TABLE (≥ md) ── */}
+      <div className="hidden md:block overflow-x-auto rounded-xl border border-slate-800/80">
         <table className="w-full text-left text-sm text-slate-300">
           <thead className="bg-slate-900/90 text-slate-400 text-xs uppercase font-semibold tracking-wider border-b border-slate-800">
             <tr>
@@ -114,83 +157,27 @@ export default function UserListTable({
           </thead>
           <tbody className="divide-y divide-slate-800/60 bg-slate-950/40">
             {currentUsers.length === 0 ? (
-              <tr>
-                <td colSpan={7} className="text-center py-10 text-slate-500">
-                  Chưa có thông tin người dùng phù hợp.
-                </td>
-              </tr>
+              <tr><td colSpan={7} className="text-center py-10 text-slate-500">Chưa có thông tin người dùng phù hợp.</td></tr>
             ) : (
               currentUsers.map((user, index) => {
                 const isAdmin = user.maLoaiNguoiDung === "QuanTri";
                 return (
-                  <tr
-                    key={user.taiKhoan || index}
-                    className="hover:bg-slate-900/60 transition-colors"
-                  >
-                    <td className="px-5 py-4 text-xs font-mono text-slate-500">
-                      {(currentPage - 1) * itemsPerPage + index + 1}
-                    </td>
-
-                    {/* Tai Khoan */}
-                    <td className="px-5 py-4 font-semibold text-slate-200">
-                      <div className="flex items-center space-x-2">
-                        <User className="w-4 h-4 text-slate-400" />
-                        <span>{user.taiKhoan}</span>
-                      </div>
-                    </td>
-
-                    {/* Ho Ten */}
-                    <td className="px-5 py-4 font-medium text-slate-100">
-                      {user.hoTen}
-                    </td>
-
-                    {/* Email */}
-                    <td className="px-5 py-4 text-slate-300 text-xs">
-                      <div className="flex items-center space-x-1.5">
-                        <Mail className="w-3.5 h-3.5 text-slate-500" />
-                        <span>{user.email || "N/A"}</span>
-                      </div>
-                    </td>
-
-                    {/* So Dien Thoai */}
-                    <td className="px-5 py-4 text-slate-300 text-xs">
-                      <div className="flex items-center space-x-1.5">
-                        <Phone className="w-3.5 h-3.5 text-slate-500" />
-                        <span>{user.soDt || user.soDT || "N/A"}</span>
-                      </div>
-                    </td>
-
-                    {/* Role Badge */}
+                  <tr key={user.taiKhoan || index} className="hover:bg-slate-900/60 transition-colors">
+                    <td className="px-5 py-4 text-xs font-mono text-slate-500">{(currentPage - 1) * itemsPerPage + index + 1}</td>
+                    <td className="px-5 py-4 font-semibold text-slate-200"><div className="flex items-center space-x-2"><User className="w-4 h-4 text-slate-400" /><span>{user.taiKhoan}</span></div></td>
+                    <td className="px-5 py-4 font-medium text-slate-100">{user.hoTen}</td>
+                    <td className="px-5 py-4 text-slate-300 text-xs"><div className="flex items-center space-x-1.5"><Mail className="w-3.5 h-3.5 text-slate-500" /><span>{user.email || "N/A"}</span></div></td>
+                    <td className="px-5 py-4 text-slate-300 text-xs"><div className="flex items-center space-x-1.5"><Phone className="w-3.5 h-3.5 text-slate-500" /><span>{user.soDt || user.soDT || "N/A"}</span></div></td>
                     <td className="px-5 py-4 text-center">
                       {isAdmin ? (
-                        <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                          <ShieldAlert className="w-3.5 h-3.5" />
-                          <span>Quản Trị Viên</span>
-                        </span>
+                        <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20"><ShieldAlert className="w-3.5 h-3.5" /><span>Quản Trị Viên</span></span>
                       ) : (
-                        <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                          <UserCheck className="w-3.5 h-3.5" />
-                          <span>Khách Hàng</span>
-                        </span>
+                        <span className="inline-flex items-center space-x-1 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20"><UserCheck className="w-3.5 h-3.5" /><span>Khách Hàng</span></span>
                       )}
                     </td>
-
-                    {/* Actions */}
                     <td className="px-5 py-4 text-right space-x-2">
-                      <button
-                        onClick={() => onEditUser(user)}
-                        title="Chỉnh sửa thông tin"
-                        className="p-2 rounded-lg bg-blue-600/10 text-blue-400 hover:bg-blue-600 hover:text-white transition-all"
-                      >
-                        <Edit className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => onDeleteUser(user)}
-                        title="Xóa tài khoản"
-                        className="p-2 rounded-lg bg-rose-600/10 text-rose-400 hover:bg-rose-600 hover:text-white transition-all"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <button onClick={() => onEditUser(user)} title="Chỉnh sửa thông tin" className="p-2 rounded-lg bg-blue-600/10 text-blue-400 hover:bg-blue-600 hover:text-white transition-all"><Edit className="w-4 h-4" /></button>
+                      <button onClick={() => onDeleteUser(user)} title="Xóa tài khoản" className="p-2 rounded-lg bg-rose-600/10 text-rose-400 hover:bg-rose-600 hover:text-white transition-all"><Trash2 className="w-4 h-4" /></button>
                     </td>
                   </tr>
                 );

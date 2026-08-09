@@ -501,90 +501,78 @@ export default function AdminShowtimePage() {
                 <p className="text-xs text-slate-500">Chuyển sang tab "Thêm Lịch Chiếu" để tạo suất chiếu mới</p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-                      <th className="py-4 px-6">Mã Lịch Chiếu</th>
-                      <th className="py-4 px-6">Bộ Phim Chiếu</th>
-                      <th className="py-4 px-6">Hệ Thống Rạp</th>
-                      <th className="py-4 px-6">Cụm & Phòng Rạp</th>
-                      <th className="py-4 px-6">Thời Gian Chiếu</th>
-                      <th className="py-4 px-6">Giá Vé</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/60 text-xs">
-                    {paginatedShowtimes.map((st) => {
-                      const isPast = dayjs(st.ngayChieuGioChieu).isBefore(dayjs());
-                      return (
-                        <tr key={st.maLichChieu} className="hover:bg-slate-800/40 transition-colors group">
-                          {/* Mã lịch chiếu */}
-                          <td className="py-4 px-6 font-mono text-indigo-400 font-bold">
-                            #{st.maLichChieu}
-                          </td>
-
-                          {/* Bộ phim chiếu */}
-                          <td className="py-4 px-6">
-                            <div className="flex items-center space-x-3">
-                              <img
-                                src={st.hinhAnh}
-                                alt={st.tenPhim}
-                                className="w-9 h-12 object-cover rounded-lg border border-slate-800"
-                                onError={(e) => {
-                                  e.target.onerror = null;
-                                  e.target.src = "https://via.placeholder.com/150x200?text=No+Poster";
-                                }}
-                              />
-                              <div>
-                                <h4 className="font-bold text-slate-100 line-clamp-1">{st.tenPhim}</h4>
-                                <span className="text-[10px] text-slate-400 font-mono">Mã Phim: #{st.maPhim}</span>
+              <>
+                {/* Mobile Cards */}
+                <div className="md:hidden divide-y divide-slate-800/60">
+                  {paginatedShowtimes.map((st) => {
+                    const isPast = dayjs(st.ngayChieuGioChieu).isBefore(dayjs());
+                    return (
+                      <div key={st.maLichChieu} className="p-4 flex gap-3">
+                        <img src={st.hinhAnh} alt={st.tenPhim} className="w-12 h-16 object-cover rounded-lg border border-slate-800 flex-shrink-0" onError={(e) => { e.target.onerror = null; e.target.src = "https://via.placeholder.com/150x200?text=No+Poster"; }} />
+                        <div className="flex-1 min-w-0 space-y-1.5">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4 className="font-bold text-slate-100 text-sm line-clamp-1">{st.tenPhim}</h4>
+                            <span className="text-[10px] font-mono text-indigo-400 flex-shrink-0">#{st.maLichChieu}</span>
+                          </div>
+                          <p className="text-[11px] text-slate-400 line-clamp-1">{st.tenCumRap} · {st.tenRap}</p>
+                          <div className="flex items-center justify-between">
+                            <span className={`text-xs font-mono font-semibold ${isPast ? "text-slate-500 line-through" : "text-emerald-400"}`}>
+                              {dayjs(st.ngayChieuGioChieu).format("DD/MM/YYYY HH:mm")}
+                            </span>
+                            <span className="text-xs font-bold text-amber-400 font-mono">{Number(st.giaVe).toLocaleString("vi-VN")}đ</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {/* Desktop Table */}
+                <div className="hidden md:block overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                        <th className="py-4 px-6">Mã Lịch Chiếu</th>
+                        <th className="py-4 px-6">Bộ Phim Chiếu</th>
+                        <th className="py-4 px-6">Hệ Thống Rạp</th>
+                        <th className="py-4 px-6">Cụm & Phòng Rạp</th>
+                        <th className="py-4 px-6">Thời Gian Chiếu</th>
+                        <th className="py-4 px-6">Giá Vé</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60 text-xs">
+                      {paginatedShowtimes.map((st) => {
+                        const isPast = dayjs(st.ngayChieuGioChieu).isBefore(dayjs());
+                        return (
+                          <tr key={st.maLichChieu} className="hover:bg-slate-800/40 transition-colors">
+                            <td className="py-4 px-6 font-mono text-indigo-400 font-bold">#{st.maLichChieu}</td>
+                            <td className="py-4 px-6">
+                              <div className="flex items-center space-x-3">
+                                <img src={st.hinhAnh} alt={st.tenPhim} className="w-9 h-12 object-cover rounded-lg border border-slate-800" onError={(e) => { e.target.onerror = null; e.target.src = "https://via.placeholder.com/150x200?text=No+Poster"; }} />
+                                <div><h4 className="font-bold text-slate-100 line-clamp-1">{st.tenPhim}</h4><span className="text-[10px] text-slate-400 font-mono">Mã Phim: #{st.maPhim}</span></div>
                               </div>
-                            </div>
-                          </td>
-
-                          {/* Hệ thống rạp */}
-                          <td className="py-4 px-6">
-                            <div className="flex items-center space-x-2">
-                              {st.logo ? (
-                                <img src={st.logo} alt={st.tenHeThongRap} className="w-6 h-6 object-contain" />
-                              ) : (
-                                <Building2 className="w-4 h-4 text-indigo-400" />
-                              )}
-                              <span className="font-medium text-slate-200">{st.tenHeThongRap}</span>
-                            </div>
-                          </td>
-
-                          {/* Cụm rạp & phòng */}
-                          <td className="py-4 px-6 space-y-1">
-                            <div className="font-semibold text-slate-200 line-clamp-1">{st.tenCumRap}</div>
-                            <span className="inline-block bg-slate-950 border border-slate-800 text-indigo-300 text-[10px] px-2 py-0.5 rounded font-mono">
-                              {st.tenRap}
-                            </span>
-                          </td>
-
-                          {/* Thời gian chiếu */}
-                          <td className="py-4 px-6">
-                            <div className="flex items-center space-x-2">
-                              <Clock className={`w-3.5 h-3.5 ${isPast ? "text-slate-500" : "text-amber-400"}`} />
-                              <span className={`font-mono font-medium ${isPast ? "text-slate-500 line-through" : "text-emerald-400"}`}>
-                                {dayjs(st.ngayChieuGioChieu).format("DD/MM/YYYY HH:mm")}
-                              </span>
-                            </div>
-                            <span className={`text-[10px] block mt-0.5 ${isPast ? "text-slate-500" : "text-emerald-500/80 font-semibold"}`}>
-                              {isPast ? "Đã chiếu" : "Sắp chiếu"}
-                            </span>
-                          </td>
-
-                          {/* Giá vé */}
-                          <td className="py-4 px-6 font-bold text-amber-400 font-mono">
-                            {Number(st.giaVe).toLocaleString("vi-VN")} VNĐ
-                          </td>
-                        </tr>
-                      );
-                    })}
-                  </tbody>
-                </table>
-              </div>
+                            </td>
+                            <td className="py-4 px-6">
+                              <div className="flex items-center space-x-2">
+                                {st.logo ? <img src={st.logo} alt={st.tenHeThongRap} className="w-6 h-6 object-contain" /> : <Building2 className="w-4 h-4 text-indigo-400" />}
+                                <span className="font-medium text-slate-200">{st.tenHeThongRap}</span>
+                              </div>
+                            </td>
+                            <td className="py-4 px-6 space-y-1">
+                              <div className="font-semibold text-slate-200 line-clamp-1">{st.tenCumRap}</div>
+                              <span className="inline-block bg-slate-950 border border-slate-800 text-indigo-300 text-[10px] px-2 py-0.5 rounded font-mono">{st.tenRap}</span>
+                            </td>
+                            <td className="py-4 px-6">
+                              <div className="flex items-center space-x-2"><Clock className={`w-3.5 h-3.5 ${isPast ? "text-slate-500" : "text-amber-400"}`} /><span className={`font-mono font-medium ${isPast ? "text-slate-500 line-through" : "text-emerald-400"}`}>{dayjs(st.ngayChieuGioChieu).format("DD/MM/YYYY HH:mm")}</span></div>
+                              <span className={`text-[10px] block mt-0.5 ${isPast ? "text-slate-500" : "text-emerald-500/80 font-semibold"}`}>{isPast ? "Đã chiếu" : "Sắp chiếu"}</span>
+                            </td>
+                            <td className="py-4 px-6 font-bold text-amber-400 font-mono">{Number(st.giaVe).toLocaleString("vi-VN")} VNĐ</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
 
             {/* Pagination Footer */}
@@ -841,8 +829,8 @@ export default function AdminShowtimePage() {
             </form>
           </div>
 
-          {/* Right Live Preview Card */}
-          <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-xl shadow-2xl h-fit space-y-6">
+          {/* Right Live Preview Card — hidden on mobile */}
+          <div className="hidden lg:block bg-slate-900/60 border border-slate-800 rounded-3xl p-6 backdrop-blur-xl shadow-2xl h-fit space-y-6">
             <div className="border-b border-slate-800/80 pb-4 flex items-center space-x-2">
               <Ticket className="w-5 h-5 text-indigo-400" />
               <h3 className="font-bold text-slate-100 text-sm">Thẻ Xem Trước Lịch Chiếu (Live Preview)</h3>
