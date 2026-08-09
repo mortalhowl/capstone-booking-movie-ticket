@@ -6,19 +6,27 @@ import { useEffect } from "react";
 export default function useTicketRoom() {
   const { maLichChieu } = useParams();
   const dispatch = useDispatch();
-  const { data, loading, error } = useSelector((state) => state.booking);
+  const { data, roomLoading, roomError, loading, error } = useSelector(
+    (state) => state.booking
+  );
 
   useEffect(() => {
-    dispatch(getTicketRoom(maLichChieu));
+    if (maLichChieu) {
+      dispatch(getTicketRoom(maLichChieu));
+    }
   }, [dispatch, maLichChieu]);
 
   const refetch = () => {
-    dispatch(getTicketRoom(maLichChieu));
+    if (maLichChieu) {
+      dispatch(getTicketRoom(maLichChieu));
+    }
   };
+
   return {
     data,
-    loading,
-    error,
+    loading: roomLoading ?? loading,
+    error: roomError ?? error,
     refetch,
   };
 }
+

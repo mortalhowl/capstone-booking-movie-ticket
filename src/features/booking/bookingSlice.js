@@ -10,7 +10,7 @@ export const getTicketRoom = createAsyncThunk(
     } catch (error) {
       return thunkApi.rejectWithValue(error);
     }
-  },
+  }
 );
 
 export const postBookingTicket = createAsyncThunk(
@@ -22,11 +22,17 @@ export const postBookingTicket = createAsyncThunk(
     } catch (error) {
       return thunkApi.rejectWithValue(error.response?.data || error.message);
     }
-  },
+  }
 );
 
 const initialState = {
   data: {},
+  roomLoading: false,
+  roomError: null,
+
+  bookingLoading: false,
+  bookingError: null,
+
   loading: false,
   error: null,
 };
@@ -38,28 +44,33 @@ const bookingSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(getTicketRoom.pending, (state) => {
+        state.roomLoading = true;
         state.loading = true;
+        state.roomError = null;
         state.error = null;
       })
       .addCase(getTicketRoom.fulfilled, (state, action) => {
+        state.roomLoading = false;
         state.loading = false;
         state.data = action.payload;
       })
       .addCase(getTicketRoom.rejected, (state, action) => {
+        state.roomLoading = false;
         state.loading = false;
+        state.roomError = action.payload;
         state.error = action.payload;
       })
 
       .addCase(postBookingTicket.pending, (state) => {
-        state.loading = true;
-        state.error = null;
+        state.bookingLoading = true;
+        state.bookingError = null;
       })
       .addCase(postBookingTicket.fulfilled, (state) => {
-        state.loading = false;
+        state.bookingLoading = false;
       })
       .addCase(postBookingTicket.rejected, (state, action) => {
-        state.loading = false;
-        state.error = action.payload;
+        state.bookingLoading = false;
+        state.bookingError = action.payload;
       });
   },
 });

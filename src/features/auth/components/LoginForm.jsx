@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
-import { LogIn } from "lucide-react";
+import { LogIn, Film, Sparkles, Loader2 } from "lucide-react";
 import InputField from "@/components/common/InputField/InputField";
-import Button from "@/components/common/Button/Button";
 import { useState } from "react";
 import validators from "@/utils/validators";
 import { toast } from "react-toastify";
+import { motion } from "framer-motion";
 
 const formInfo = [
   {
@@ -84,60 +84,83 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
-      <div className="bg-blue-600 px-6 py-8 text-center">
-        <h2 className="text-2xl font-bold text-white">Đăng nhập</h2>
+    <motion.div
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="w-full max-w-md bg-slate-900/90 rounded-3xl shadow-2xl border border-slate-800 backdrop-blur-xl overflow-hidden"
+    >
+      <div className="bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-indigo-600/20 px-6 py-8 text-center border-b border-slate-800">
+        <Link
+          to="/"
+          className="mb-5 flex items-center justify-center gap-3 text-cyan-400 hover:text-cyan-300 transition-colors group shrink-0"
+        >
+          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 p-0.5 shadow-[0_0_20px_rgba(6,182,212,0.3)] group-hover:scale-105 transition-transform">
+            <div className="w-full h-full bg-[#090d16] rounded-[14px] flex items-center justify-center">
+              <Film className="w-5 h-5 text-cyan-400" />
+            </div>
+          </div>
+          <span className="font-extrabold text-2xl tracking-tight bg-gradient-to-r from-white via-slate-100 to-cyan-400 bg-clip-text text-transparent">
+            CYBER<span className="text-cyan-400">CINEMA</span>
+          </span>
+        </Link>
+        <h2 className="text-2xl font-extrabold text-white tracking-tight">Đăng Nhập Thành Viên</h2>
+        <p className="text-xs text-slate-400 mt-1 flex items-center justify-center gap-1">
+          <Sparkles className="w-3.5 h-3.5 text-cyan-400" /> Trải nghiệm đặt vé điện ảnh CyberMovie
+        </p>
       </div>
 
       <div className="p-6 sm:p-8">
         <form onSubmit={handleSubmit} className="space-y-5">
-          {formInfo?.map((item) => {
-            return (
-              <InputField
-                key={item.name}
-                label={item.label}
-                type={item.type}
-                name={item.name}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                placeholder={item.placeholder}
-                error={validation[item.name]}
-                required
-              />
-            );
-          })}
+          {formInfo.map((item) => (
+            <InputField
+              key={item.name}
+              label={item.label}
+              type={item.type}
+              name={item.name}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              placeholder={item.placeholder}
+              error={validation[item.name]}
+              required
+            />
+          ))}
 
           <div className="flex justify-end">
             <div
-              onClick={() => toast.info("Chưa hỗ trợ chức năng này")}
-              className="text-sm text-blue-600 hover:underline font-medium cursor-pointer"
+              onClick={() => toast.info("Chưa hỗ trợ chức năng khôi phục mật khẩu")}
+              className="text-xs text-cyan-400 hover:underline font-medium cursor-pointer"
             >
               Quên mật khẩu?
             </div>
           </div>
 
-          <Button
+          <button
             type="submit"
-            variant="primary"
-            size="lg"
-            className="w-full mt-4 flex items-center justify-center gap-2"
-            loading={loading}
+            disabled={loading}
+            className="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm rounded-2xl shadow-xl shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            <LogIn className="w-5 h-5" />
-            ĐĂNG NHẬP
-          </Button>
+            {loading ? (
+              <>
+                <Loader2 className="w-5 h-5 animate-spin" /> Đang đăng nhập...
+              </>
+            ) : (
+              <>
+                <LogIn className="w-5 h-5" /> ĐĂNG NHẬP
+              </>
+            )}
+          </button>
         </form>
 
-        <div className="mt-8 text-center text-sm text-gray-600">
+        <div className="mt-8 text-center text-xs text-slate-400 border-t border-slate-800/80 pt-4">
           Chưa có tài khoản?{" "}
           <Link
             to="/auth/register"
-            className="text-blue-600 font-bold hover:underline"
+            className="text-cyan-400 font-bold hover:underline"
           >
             Đăng ký ngay
           </Link>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

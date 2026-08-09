@@ -4,21 +4,25 @@ import { toast } from "react-toastify";
 
 export default function useBookingTicket() {
   const dispatch = useDispatch();
-  const { loading, error } = useSelector((state) => state.booking);
+  const { bookingLoading, bookingError } = useSelector(
+    (state) => state.booking
+  );
 
   const handleBooking = async (body) => {
     try {
       await dispatch(postBookingTicket(body)).unwrap();
-      toast.success("Đặt vé thành công");
-    } catch (error) {
-      toast.error("Đặt vé thất bại");
-      console.log(error);
+      toast.success("Đặt vé thành công!");
+    } catch (err) {
+      const msg = typeof err === "string" ? err : "Đặt vé thất bại!";
+      toast.error(msg);
+      throw err;
     }
   };
 
   return {
     handleBooking,
-    loading,
-    error,
+    loading: bookingLoading,
+    error: bookingError,
   };
 }
+

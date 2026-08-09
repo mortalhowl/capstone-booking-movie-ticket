@@ -1,13 +1,13 @@
 import { useState } from "react";
-import { useParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 import { SeatMap } from "@/features/booking";
 import { useTicketRoom, useBookingTicket } from "@/features/booking";
-import Spinner from "@/components/common/Loading/Spinner";
+import { SeatMapSkeleton } from "@/components/common/Loading/Skeletons";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import TicketSummaryPanel from "@/features/booking/components/TicketSummaryPanel";
 import { toast } from "react-toastify";
+import { motion } from "framer-motion";
 
 export default function TicketRoomPage() {
   const { maLichChieu } = useParams();
@@ -16,7 +16,6 @@ export default function TicketRoomPage() {
   const navigate = useNavigate();
 
   const [selectedSeats, setSelectedSeats] = useState([]);
-  console.log(selectedSeats);
 
   const handleToggleSeat = (ghe) => {
     if (ghe.daDat) return;
@@ -46,36 +45,45 @@ export default function TicketRoomPage() {
     try {
       await handleBooking({
         maLichChieu: maLichChieu,
-        danhSachVe: selectedSeats.map(({ tenGhe, ...rest }) => rest),
+        danhSachVe: selectedSeats.map((item) => ({
+          maGhe: item.maGhe,
+          giaVe: item.giaVe,
+        })),
+
       });
       if (refetch) refetch();
       setSelectedSeats([]);
-      // setTimeout(() => {
-      //   navigate("/profile");
-      // }, 1500);
-    } catch (error) {
-      toast.error(error);
+    } catch (err) {
+      console.error(err);
     }
   };
 
-  const totalPrice = selectedSeats.reduce((sum, ghe) => sum + ghe.giaVe, 0);
+  const totalPrice = selectedSeats.reduce((sum, ghe) => sum + (ghe.giaVe || 0), 0);
 
-  if (loading)
-    return <Spinner size="lg" className="h-[30vh] md:h-[50vh] lg:h-[70vh]" />;
+  if (loading) return <SeatMapSkeleton />;
 
-  if (error) return <EmptyState message="Lỗi tải dữ liệu" />;
+  if (error)
+    return (
+      <EmptyState
+        message={typeof error === "string" ? error : "Lỗi tải dữ liệu phòng vé"}
+      />
+    );
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-32 lg:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div className="min-h-screen bg-[#090d16] text-slate-100 pb-24 pt-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-1 text-gray-500 hover:text-blue-600 font-medium mb-6 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 border border-slate-800 rounded-xl text-slate-300 hover:text-cyan-400 hover:border-cyan-500/50 text-xs font-semibold mb-6 transition-all cursor-pointer"
         >
-          <ChevronLeft className="w-5 h-5" /> Trở lại
+          <ChevronLeft className="w-4 h-4" /> Quay Lại Trang Phim
         </button>
 
-        <div className="flex flex-col lg:flex-row gap-5 items-start w-full min-w-0">
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="flex flex-col lg:flex-row gap-6 items-start w-full min-w-0"
+        >
           <div className="flex-1 w-full min-w-0">
             <SeatMap
               danhSachGhe={data?.danhSachGhe || []}
@@ -90,7 +98,7 @@ export default function TicketRoomPage() {
             onBookTicket={handleBookTicket}
             loadingBooking={loadingBooking}
           />
-        </div>
+        </motion.div>
       </div>
     </div>
   );

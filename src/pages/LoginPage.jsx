@@ -77,11 +77,12 @@ export default function LoginPage() {
 
   if (!isAdminPath) {
     return (
-      <div className="min-h-[85vh] flex items-center justify-center bg-gray-50 px-4 py-12">
+      <div className="min-h-[100vh] flex items-center justify-center bg-[#090d16] text-slate-100 px-4 py-12">
         <LoginForm />
       </div>
     );
   }
+
 
   return (
     <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 relative overflow-hidden font-sans">

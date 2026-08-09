@@ -4,9 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 
 export default function useCinemaSystemSchedule() {
   const dispatch = useDispatch();
-  const { systemSchedule, loading, error } = useSelector(
-    (state) => state.cinema,
-  );
+  const { systemSchedule, systemScheduleLoading, systemScheduleError, loading, error } =
+    useSelector((state) => state.cinema);
 
   useEffect(() => {
     if (!systemSchedule || systemSchedule.length === 0)
@@ -15,7 +14,9 @@ export default function useCinemaSystemSchedule() {
 
   return {
     systemSchedule,
-    loading,
-    error,
+    loading: systemScheduleLoading ?? loading,
+    error: systemScheduleError ?? error,
+    refetch: (params = {}) => dispatch(getCinemaSystemSchedule(params)),
   };
 }
+

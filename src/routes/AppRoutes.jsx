@@ -12,11 +12,12 @@ import HomePage from "@/pages/HomePage";
 import MovieDetailPage from "@/pages/MovieDetailPage";
 import TicketRoomPage from "@/pages/TicketRoomPage";
 import AccountPage from "@/pages/AccountPage";
-import TestApi from "@/pages/TestApi";
-
+import SearchPage from "@/pages/SearchPage";
+import ShowtimePage from "@/pages/ShowtimePage";
 import AdminMoviePage from "@/pages/AdminMoviePage";
 import AdminShowtimePage from "@/pages/AdminShowtimePage";
 import AdminUserPage from "@/pages/AdminUserPage";
+
 
 export const router = createBrowserRouter([
   {
@@ -40,9 +41,19 @@ export const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
+        path: "show-time",
+        element: <ShowtimePage />,
+      },
+      {
+        path: "search",
+        element: <SearchPage />,
+      },
+      {
         path: "movie/:maPhim",
         element: <MovieDetailPage />,
       },
+
+
       {
         path: "booking/:maLichChieu",
         element: (
@@ -74,11 +85,7 @@ export const router = createBrowserRouter([
             <AccountPage />
           </ProtectedRoute>
         ),
-      },
-      {
-        path: "test-api",
-        element: <TestApi />,
-      },
+      }
     ],
   },
   {

@@ -1,4 +1,4 @@
-import Spinner from "@/components/common/Loading/Spinner";
+import { HeroBannerSkeleton } from "@/components/common/Loading/Skeletons";
 import EmptyState from "@/components/common/EmptyState/EmptyState";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -9,37 +9,41 @@ import "swiper/css/navigation";
 import BannerItem from "./BannerItem";
 
 export default function HeroBanner({ data, loading, error }) {
-  if (loading)
-    return <Spinner size="lg" className="h-[30vh] md:h-[50vh] lg:h-[70vh]" />;
+  if (loading) return <HeroBannerSkeleton />;
 
-  if (error) return <EmptyState message="Lỗi tải dữ liệu" />;
+  if (error)
+    return (
+      <EmptyState
+        message={typeof error === "string" ? error : "Lỗi tải danh sách banner"}
+      />
+    );
 
-  const banners = Array.isArray(data) ? data : []; // check res data là mảng an toàn
+  const banners = Array.isArray(data) ? data : [];
 
-  if (banners.length === 0) return <EmptyState message="Không có dữ liệu" />;
+  if (banners.length === 0) return <EmptyState message="Chưa có banner phim" />;
 
   return (
-    <div className="relative w-full mt-4">
+    <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <Swiper
         loop={true}
         autoplay={{
-          delay: 3000,
+          delay: 4000,
+          disableOnInteraction: false,
         }}
-        slidesPerView={"auto"}
-        centeredSlides={true}
-        spaceBetween={30}
+        slidesPerView={1}
+        spaceBetween={24}
         navigation={{
           nextEl: ".custom-next",
           prevEl: ".custom-prev",
         }}
         modules={[Navigation, Autoplay]}
-        className="mySwiper"
+        className="mySwiper !pb-2"
       >
-        {banners?.map((banner, index) => {
+        {banners.map((banner, index) => {
           return (
             <SwiperSlide
               key={`Banner-${index}`}
-              className="max-w-5xl aspect-2/1 overflow-hidden"
+              className="w-full aspect-[16/9]"
             >
               <BannerItem banner={banner} index={index} />
             </SwiperSlide>
@@ -47,12 +51,18 @@ export default function HeroBanner({ data, loading, error }) {
         })}
       </Swiper>
 
-      <div className="custom-prev absolute inset-y-0 my-auto left-0 z-10 w-7 h-14 flex justify-center items-center rounded-tr-full rounded-br-full bg-black/50 cursor-pointer">
-        <ChevronLeft size={24} className="text-white" />
-      </div>
-      <div className="custom-next absolute inset-y-0 my-auto right-0 z-10 w-7 h-14 flex justify-center items-center rounded-tl-full rounded-bl-full bg-black/50 cursor-pointer">
-        <ChevronRight size={24} className="text-white" />
-      </div>
+      <button
+        type="button"
+        className="custom-prev absolute top-1/2 -translate-y-1/2 left-6 z-20 w-11 h-11 flex justify-center items-center rounded-2xl bg-slate-950/80 border border-slate-700/80 hover:border-cyan-500/80 text-white hover:text-cyan-400 backdrop-blur-md shadow-2xl transition-all cursor-pointer hover:scale-110 active:scale-95"
+      >
+        <ChevronLeft size={22} />
+      </button>
+      <button
+        type="button"
+        className="custom-next absolute top-1/2 -translate-y-1/2 right-6 z-20 w-11 h-11 flex justify-center items-center rounded-2xl bg-slate-950/80 border border-slate-700/80 hover:border-cyan-500/80 text-white hover:text-cyan-400 backdrop-blur-md shadow-2xl transition-all cursor-pointer hover:scale-110 active:scale-95"
+      >
+        <ChevronRight size={22} />
+      </button>
     </div>
   );
 }
