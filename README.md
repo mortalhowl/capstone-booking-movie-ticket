@@ -6,14 +6,15 @@ A modern, responsive, full-featured Movie Ticket Booking web application built w
 
 ## 🔗 Links
 
-- **Live Demo**: [Insert Live Demo Link Here](https://your-demo-link.com)
-- **Deployment Link**: [Insert Deployment Link Here](https://your-deployment-link.com)
+- **Live Demo**: [Insert Live Demo Link Here](https://youtu.be/3pHcasZS_D8)
+- **Deployment Link**: [Insert Deployment Link Here](https://capstone-booking-movie-ticket.vercel.app/)
 
 ---
 
 ## ✨ Features
 
 ### 👤 User Features
+
 - **Hero & Movie Catalog**: Dynamic banner carousel, currently showing & upcoming movies, movie search, and filtering.
 - **Movie Trailers**: Fullscreen responsive video modal for playing movie trailers.
 - **Detailed Movie Information**: Synopsis, ratings, release date, duration, and available showtimes categorized by cinema networks.
@@ -22,6 +23,7 @@ A modern, responsive, full-featured Movie Ticket Booking web application built w
 - **User Profile & History**: Manage personal profile information and view ticket booking history.
 
 ### 🛡️ Admin Dashboard
+
 - **Movie Management**: Create, update, search, and delete movie listings.
 - **Showtime Management**: Create and schedule movie showtimes across cinema complexes and rooms.
 - **User Management**: View user list, update user details, and manage roles (User / Admin).
@@ -49,18 +51,21 @@ Ensure you have **Node.js** (v18+ recommended) and **npm** installed on your sys
 ### Installation
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/mortalhowl/capstone-booking-movie-ticket.git
    cd capstone-booking-movie-ticket
    ```
 
 2. **Install dependencies**:
+
    ```bash
    npm install
    ```
 
 3. **Set up Environment Variables**:
    Create a `.env.local` file in the root directory (or use `.env`):
+
    ```env
    VITE_API_BASE_URL=https://movienew.cybersoft.edu.vn/api
    VITE_CYBERSOFT_TOKEN=your_token_here
