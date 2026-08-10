@@ -1,16 +1,97 @@
-# React + Vite
+# 🎬 Movie Ticket Booking Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive, full-featured Movie Ticket Booking web application built with **React**, **Redux Toolkit**, **Tailwind CSS**, and **Vite**. This application provides an immersive experience for users to browse movies, watch trailers, view showtimes by cinema, select seats in real-time, and manage bookings. It also includes a comprehensive Admin Dashboard for managing movies, showtimes, and user accounts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🔗 Links
 
-## React Compiler
+- **Live Demo**: [Insert Live Demo Link Here](https://your-demo-link.com)
+- **Deployment Link**: [Insert Deployment Link Here](https://your-deployment-link.com)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 👤 User Features
+- **Hero & Movie Catalog**: Dynamic banner carousel, currently showing & upcoming movies, movie search, and filtering.
+- **Movie Trailers**: Fullscreen responsive video modal for playing movie trailers.
+- **Detailed Movie Information**: Synopsis, ratings, release date, duration, and available showtimes categorized by cinema networks.
+- **Interactive Ticket Booking**: Interactive seat map with real-time seat status (available, selected, reserved, VIP), ticket pricing calculation, and checkout.
+- **User Authentication**: Secure Login & Registration with state persistence.
+- **User Profile & History**: Manage personal profile information and view ticket booking history.
+
+### 🛡️ Admin Dashboard
+- **Movie Management**: Create, update, search, and delete movie listings.
+- **Showtime Management**: Create and schedule movie showtimes across cinema complexes and rooms.
+- **User Management**: View user list, update user details, and manage roles (User / Admin).
+
+---
+
+## 🛠️ Tech Stack
+
+- **Core**: React 19, JavaScript (ES6+)
+- **Build Tool**: Vite
+- **State Management**: Redux Toolkit (`@reduxjs/toolkit`, `react-redux`)
+- **Routing**: React Router DOM (v7)
+- **Styling & UI**: Tailwind CSS (v4), Framer Motion, Lucide React (Icons)
+- **HTTP Client**: Axios
+- **Notifications & Utilities**: React Toastify, Day.js
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+Ensure you have **Node.js** (v18+ recommended) and **npm** installed on your system.
+
+### Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/mortalhowl/capstone-booking-movie-ticket.git
+   cd capstone-booking-movie-ticket
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Set up Environment Variables**:
+   Create a `.env.local` file in the root directory (or use `.env`):
+   ```env
+   VITE_API_BASE_URL=https://movienew.cybersoft.edu.vn/api
+   VITE_CYBERSOFT_TOKEN=your_token_here
+   VITE_MA_NHOM=your_group_code_here [You can use: GP01]
+   ```
+
+4. **Run Development Server**:
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173` in your browser.
+
+---
+
+## 📁 Project Structure
+
+```text
+src/
+├── assets/          # Static assets (images, icons)
+├── components/      # Reusable UI components (Navbar, Footer, Modals, Loading Skeletons)
+├── features/        # Feature-based modules (admin, auth, banner, booking, cinema, movie)
+├── layouts/         # Layout components (MainLayout, AdminLayout)
+├── pages/           # Page routes (HomePage, MovieDetailPage, TicketRoomPage, Admin pages)
+├── routes/          # Application routing configuration & protected routes
+├── services/        # API service configurations & Axios client
+├── stores/          # Redux store & slices
+└── utils/           # Utility functions & formatters
+```
+
+---
+
+## 📄 License
+
+This project is open-source and created as a Capstone Project.
