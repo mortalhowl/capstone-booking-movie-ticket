@@ -20,26 +20,28 @@ export default function MovieCard({ movie }) {
             <div className="w-8 h-8 rounded-full border-2 border-cyan-500 border-t-transparent animate-spin" />
           </div>
         )}
-        <img
-          src={movie.hinhAnh}
-          alt={movie.tenPhim}
-          onLoad={() => setIsLoaded(true)}
-          className={`w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ${
-            isLoaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
+        <Link to={`/movie/${movie.maPhim}`} className="block w-full h-full">
+          <img
+            src={movie.hinhAnh}
+            alt={movie.tenPhim}
+            onLoad={() => setIsLoaded(true)}
+            className={`w-full h-full object-cover group-hover:scale-110 transition-all duration-500 ${
+              isLoaded ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        </Link>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 gap-3 z-10">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090d16] via-[#090d16]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 gap-3 z-10 pointer-events-none group-hover:pointer-events-auto">
           <Link
             to={`/movie/${movie.maPhim}`}
-            className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2 transition-all hover:scale-105"
+            className="w-full py-2.5 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2 transition-all hover:scale-105 pointer-events-auto"
           >
             <Ticket className="w-4 h-4" /> Đặt Vé Ngay
           </Link>
           {movie.trailer && (
             <button
               onClick={() => setIsOpen(true)}
-              className="w-full py-2.5 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-white font-medium text-xs rounded-xl flex items-center justify-center gap-2 transition-all"
+              className="w-full py-2.5 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-white font-medium text-xs rounded-xl flex items-center justify-center gap-2 transition-all pointer-events-auto cursor-pointer"
             >
               <Play className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> Trailer
             </button>
@@ -54,16 +56,18 @@ export default function MovieCard({ movie }) {
           )}
         </div>
 
-        <div className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-lg px-2.5 py-1 flex items-center gap-1 text-white text-xs font-bold z-20 shadow-md">
+        <div className="absolute top-3 right-3 bg-slate-950/80 backdrop-blur-md border border-slate-800 rounded-lg px-2.5 py-1 flex items-center gap-1 text-white text-xs font-bold z-20 shadow-md pointer-events-none">
           <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
           <span>{movie.danhGia || 10}</span>
         </div>
       </div>
 
       <div className="p-4 flex flex-col justify-between grow space-y-2">
-        <h3 className="font-bold text-slate-100 text-sm sm:text-base line-clamp-2 group-hover:text-cyan-400 transition-colors">
-          {movie.tenPhim}
-        </h3>
+        <Link to={`/movie/${movie.maPhim}`}>
+          <h3 className="font-bold text-slate-100 text-sm sm:text-base line-clamp-2 group-hover:text-cyan-400 transition-colors">
+            {movie.tenPhim}
+          </h3>
+        </Link>
         <div className="flex items-center justify-between text-xs text-slate-400 pt-1">
           <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold text-[10px] border border-slate-700">
             2D / 3D
