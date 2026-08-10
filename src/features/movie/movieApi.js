@@ -2,7 +2,7 @@ import { api } from "@/services/axiosConfig";
 
 export const movieApi = (params = {}) => {
   const queryParams = {
-    maNhom: params.maNhom || "GP01",
+    maNhom: import.meta.env.VITE_MA_NHOM,
   };
   if (params.tenPhim && params.tenPhim.trim() !== "") {
     queryParams.tenPhim = params.tenPhim;
