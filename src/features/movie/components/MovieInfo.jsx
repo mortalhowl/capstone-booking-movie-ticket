@@ -54,10 +54,10 @@ export default function MovieInfo({ movie, loading, error }) {
               />
             </div>
             {movie.trailer && (
-              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+              <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm pointer-events-none group-hover:pointer-events-auto">
                 <button
                   onClick={() => setIsVideoOpen(true)}
-                  className="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-xl shadow-cyan-500/40 hover:scale-110 active:scale-95 transition-transform"
+                  className="w-16 h-16 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-xl shadow-cyan-500/40 hover:scale-110 active:scale-95 transition-transform pointer-events-auto cursor-pointer"
                 >
                   <Play className="w-7 h-7 ml-1 fill-white" />
                 </button>

@@ -1,3 +1,5 @@
+import { createPortal } from "react-dom";
+
 export default function VideoModal({ isOpen, onClose, videoUrl }) {
   const youtubeRegex =
     /(?:https?:\/\/)?(?:www\.)?(?:m\.)?(?:youtube\.com|youtu\.be)\/(?:watch\?v=|embed\/|v\/|shorts\/|live\/)?([a-zA-Z0-9_-]{11})/;
@@ -17,11 +19,16 @@ export default function VideoModal({ isOpen, onClose, videoUrl }) {
   }
 
   if (!isOpen) return null;
-  return (
-    <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-4">
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-4"
+      onClick={onClose}
+    >
       <button
         onClick={onClose}
-        className="absolute top-6 right-6 text-white hover:text-gray-300"
+        className="absolute top-6 right-6 text-white hover:text-gray-300 z-10 cursor-pointer"
+        aria-label="Close modal"
       >
         <svg
           className="w-8 h-8"
@@ -37,16 +44,19 @@ export default function VideoModal({ isOpen, onClose, videoUrl }) {
           ></path>
         </svg>
       </button>
-      <div className="w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+      <div
+        className="w-full max-w-4xl aspect-video bg-black rounded-lg overflow-hidden shadow-2xl relative"
+        onClick={(e) => e.stopPropagation()}
+      >
         {videoUrl ? (
           <iframe
             className="w-full h-full"
             src={url}
             title="YouTube video player"
-            frameborder="0"
+            frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
           ></iframe>
         ) : (
           <div className="w-full h-full flex items-center justify-center text-white">
@@ -54,6 +64,8 @@ export default function VideoModal({ isOpen, onClose, videoUrl }) {
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
+
